@@ -22,7 +22,7 @@ from homeassistant.helpers.debounce import Debouncer
 
 STRINGS = json.loads(
     (
-        Path(__file__).parent.parent / "custom_components/ipx800v4/strings.json"
+        Path(__file__).parent.parent / "custom_components/ipx800v4/translations/en.json"
     ).read_text(encoding="utf-8")
 )
 

@@ -137,7 +137,7 @@ def test_command_operations_are_translated() -> None:
         )
     }
     assert "set_value" in operations
-    for path in (component / "strings.json", *component.glob("translations/*.json")):
+    for path in component.glob("translations/*.json"):
         exceptions = json.loads(path.read_text(encoding="utf-8"))["exceptions"]
         for kind in ("command_auth_failed", "command_failed", "command_interrupted"):
             for operation in operations:

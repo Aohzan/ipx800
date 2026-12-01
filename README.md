@@ -1,6 +1,8 @@
 # ipx800v4 component for Home Assistant
 
+<!-- ha-marketplace:exclude-start -->
 ![GitHub release (with filter)](https://img.shields.io/github/v/release/aohzan/ipx800) ![GitHub](https://img.shields.io/github/license/aohzan/ipx800) [![Donate](https://img.shields.io/badge/$-support-ff69b4.svg?style=flat)](https://github.com/sponsors/Aohzan) [![Marketplace](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
+<!-- ha-marketplace:exclude-end -->
 
 This a _custom component_ for [Home Assistant](https://www.home-assistant.io/).
 The `ipx800v4` integration allows you to get information and control the [IPX800 v4 and its extensions](http://gce-electronics.com/).
@@ -9,6 +11,7 @@ The `ipx800v4` integration allows you to get information and control the [IPX800
 
 ## Installation
 
+<!-- ha-marketplace:exclude-start -->
 ### Marketplace
 
 [![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Aohzan&repository=ipx800&category=integration)
@@ -16,6 +19,7 @@ The `ipx800v4` integration allows you to get information and control the [IPX800
 Settings > Marketplace > search for "GCE IPX800 V4" > Install.
 
 Before Home Assistant 2026.11, install it through HACS the same way.
+<!-- ha-marketplace:exclude-end -->
 
 ### Manually
 
