@@ -1,6 +1,5 @@
 {
   "name": "GCE IPX800 V4",
   "country": "FR",
-  "homeassistant": "2026.11.0",
-  "render_readme": true
+  "homeassistant": "2026.11.0"
 }
