@@ -337,13 +337,11 @@ class IpxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         except Ipx800InvalidAuthError as err:
             self._retain_data = False
             self._raise_auth_failed(err)
-        except Ipx800RequestError as err:
+        except (Ipx800RequestError, Ipx800CannotConnectError, TimeoutError) as err:
             self._retain_data = False
-            raise ConfigEntryError(
-                translation_domain=DOMAIN, translation_key="request_rejected"
-            ) from err
-        except (Ipx800CannotConnectError, TimeoutError) as err:
-            self._retain_data = False
+            # A V4 sometimes answers HTTP 200 with a truncated reply ending with
+            # "status": "Error", in bursts that outlast pypx800's retries
+            # (issue #103): treat it as a communication failure.
             # pypx800 wraps aiohttp errors. Do not soften definitive HTTP or
             # URL errors, and never include exception URLs (containing API keys).
             cause = err.__cause__
@@ -377,7 +375,11 @@ class IpxDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
             raise IpxTransientReadError(
                 translation_domain=DOMAIN,
-                translation_key="cannot_connect",
+                translation_key=(
+                    "request_rejected"
+                    if isinstance(err, Ipx800RequestError)
+                    else "cannot_connect"
+                ),
                 retry_after=retry_delay,
             ) from err
         except Exception:
