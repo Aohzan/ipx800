@@ -19,7 +19,7 @@
     "pypx800"
   ],
   "requirements": [
-    "pypx800==2.6.1"
+    "pypx800==2.6.2"
   ],
-  "version": "3.19.0"
+  "version": "3.19.1"
 }

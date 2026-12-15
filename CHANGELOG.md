@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.19.1](https://github.com/Aohzan/ipx800/compare/3.19.0...3.19.1) (2026-12-15)
+
+### Bug Fixes
+
+* **deps:** bump pypx800 to 2.6.2 ([#105](https://github.com/Aohzan/ipx800/issues/105)) ([42e7fac](https://github.com/Aohzan/ipx800/commit/42e7fac32d196065d4fe33e2a6ba4826d9b97d19)), closes [#103](https://github.com/Aohzan/ipx800/issues/103)
+* retry reads that return an Error status ([#104](https://github.com/Aohzan/ipx800/issues/104)) ([0eb9172](https://github.com/Aohzan/ipx800/commit/0eb9172cc2f66b34a6e7fdf00bfd5965e21916fe)), closes [#103](https://github.com/Aohzan/ipx800/issues/103)
+
 ## [3.19.0](https://github.com/Aohzan/ipx800/compare/3.18.0...3.19.0) (2026-11-12)
 
 ### Features
