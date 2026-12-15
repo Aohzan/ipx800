@@ -1339,7 +1339,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "pypx800", specifier = ">=2.6.1" }]
+requires-dist = [{ name = "pypx800", specifier = ">=2.6.2" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -1937,15 +1937,15 @@ wheels = [
 
 [[package]]
 name = "pypx800"
-version = "2.6.1"
+version = "2.6.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
     { name = "async-timeout" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/00/65/d6a3835ce73f92c681be2400f29e5d7828d7a5cee204bb8a9b217a22fd4a/pypx800-2.6.1.tar.gz", hash = "sha256:2f37b0b01a6adc9730cdee036f6e53c235466870d1a033687ed7f72130bb9a34", size = 8637, upload-time = "2026-10-27T20:40:07.196Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/59/f0/1be82c1abd3d8768a7033c0debd9ac710e91c4015e4bddf575e693c219c8/pypx800-2.6.2.tar.gz", hash = "sha256:948c415839520d9b818959627fcb0e1eeca1367f813b4f3703ea0207a131a55e", size = 8707, upload-time = "2026-12-15T20:02:24.549Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/95/34/258272c9cafc889636e93da4cb244913251cd4fa2b9d96e1a79d60d1f8c0/pypx800-2.6.1-py3-none-any.whl", hash = "sha256:20c8e7d15c178d6e7c437e6f3c16fa77d4a2c52ebe413549e71c7624f05afbc4", size = 12267, upload-time = "2026-10-27T20:40:05.812Z" },
+    { url = "https://files.pythonhosted.org/packages/54/bd/f3903bc47b409f3411b59eca2c730451c1cef420f6ee5c8da92cbbae838e/pypx800-2.6.2-py3-none-any.whl", hash = "sha256:6ef451ef38c0e584d0e094ce922031123d9ff980b3202f7deb74ec3b5c359964", size = 12341, upload-time = "2026-12-15T20:02:23.462Z" },
 ]
 
 [[package]]
