@@ -22,8 +22,13 @@ class ReadRecoveryTests(CoordinatorTestCase):
     """Exercise HA's polling timer, debounce and listener handling."""
 
     async def test_bounded_failures_and_recovery(self):
-        for interval in (300, 10):
-            with self.subTest(interval=interval):
+        # A "status": "Error" reply comes from truncated answers (issue #103).
+        for interval, error in (
+            (300, Ipx800CannotConnectError),
+            (10, Ipx800CannotConnectError),
+            (10, Ipx800RequestError),
+        ):
+            with self.subTest(interval=interval, error=error):
                 coordinator, reader = self.make_coordinator(interval)
                 self.assertFalse(coordinator.data_available)
                 await coordinator.async_config_entry_first_refresh()
@@ -35,7 +40,7 @@ class ReadRecoveryTests(CoordinatorTestCase):
                 )
                 snapshot = coordinator.data
                 timestamp = coordinator.last_successful_read
-                reader.side_effect = Ipx800CannotConnectError()
+                reader.side_effect = error()
                 for failure in (1, 2, 3, 4):
                     await coordinator.async_refresh()
                     self.assertFalse(coordinator.last_update_success)
@@ -82,17 +87,19 @@ class ReadRecoveryTests(CoordinatorTestCase):
                 self.assertEqual(reader.await_count, count + 1)
 
     async def test_startup_failure_uses_setup_retry(self):
-        coordinator, reader = self.make_coordinator()
-        reader.side_effect = Ipx800CannotConnectError()
-        with self.assertRaises(ConfigEntryNotReady):
-            await coordinator.async_config_entry_first_refresh()
-        self.assertFalse(coordinator.data_available)
-        self.assertIsNone(coordinator.last_successful_read)
-        self.assertIsNone(coordinator._unsub_refresh)
-        self.assertEqual(reader.await_count, 1)
+        for error in (Ipx800CannotConnectError, Ipx800RequestError):
+            with self.subTest(error=error):
+                coordinator, reader = self.make_coordinator()
+                reader.side_effect = error()
+                with self.assertRaises(ConfigEntryNotReady):
+                    await coordinator.async_config_entry_first_refresh()
+                self.assertFalse(coordinator.data_available)
+                self.assertIsNone(coordinator.last_successful_read)
+                self.assertIsNone(coordinator._unsub_refresh)
+                self.assertEqual(reader.await_count, 1)
 
     async def test_definitive_errors_do_not_retain_data(self):
-        for error in (Ipx800InvalidAuthError, Ipx800RequestError, ValueError):
+        for error in (Ipx800InvalidAuthError, ValueError):
             with self.subTest(error=error):
                 coordinator, reader = self.make_coordinator()
                 await coordinator.async_config_entry_first_refresh()
