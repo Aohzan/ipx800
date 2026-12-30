@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.19.2](https://github.com/Aohzan/ipx800/compare/3.19.1...3.19.2) (2026-12-30)
+
+### Bug Fixes
+
+* install from the release archive ([#108](https://github.com/Aohzan/ipx800/issues/108)) ([0c4985e](https://github.com/Aohzan/ipx800/commit/0c4985ec8a34bbb13d473be46aef53f1803046de))
+
 ## [3.19.1](https://github.com/Aohzan/ipx800/compare/3.19.0...3.19.1) (2026-12-15)
 
 ### Bug Fixes
